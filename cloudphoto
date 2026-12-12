@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+root=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+tool="$root/cli/build/install/cloudphoto/bin/cloudphoto"
+if [ ! -x "$tool" ]; then
+    printf '%s\n' 'Сначала выполните ./gradlew :cli:installDist' >&2
+    exit 1
+fi
+exec "$tool" "$@"
